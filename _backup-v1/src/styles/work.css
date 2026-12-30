@@ -1,0 +1,26 @@
+.job .kind {
+  color: var(--glow);
+  margin-bottom: 8px;
+}
+.steps {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+.steps .btn {
+  background: #17398f;
+}
+.steps .btn:hover {
+  background: #2f62d8;
+}
+@media (max-width: 760px) {
+  .job h2 {
+    margin-bottom: 8px;
+  }
+  .steps {
+    margin-top: 12px;
+  }
+}
+.flat .job {
+  border-top: 1px solid #2f62d8;
+}

@@ -1,0 +1,68 @@
+@import 'tailwindcss' source('.');
+
+@theme {
+  --color-abyss: #020917;
+  --color-midnight: #071d42;
+  --color-ink: #e4efff;
+  --color-soft: #a9c2ec;
+  --color-glow: #6fc3ff;
+  --color-edge: #1f62b8;
+  --font-display: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+  --font-sans: Montserrat, 'Segoe UI', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-abyss);
+    color-scheme: dark;
+  }
+  body {
+    @apply font-sans text-ink antialiased;
+    background: radial-gradient(circle at 50% 40%, var(--color-midnight), var(--color-abyss) 78%) fixed;
+  }
+  button, a {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-glow);
+    outline-offset: 3px;
+  }
+}
+
+/* Frosted pane with two cut corners and a thin glowing edge, matching the panels in the 3D scene. */
+@utility glass {
+  --cut: 12px;
+  position: relative;
+  background: linear-gradient(to top, rgb(8 26 72 / 0.42), rgb(16 48 116 / 0.42));
+  backdrop-filter: blur(10px);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #2f7ad8, #174a94);
+    clip-path: polygon(
+      evenodd,
+      var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut), var(--cut) 0,
+      calc(var(--cut) + 0.5px) 1.2px, 1.2px calc(var(--cut) + 0.5px), 1.2px calc(100% - 1.2px), calc(100% - var(--cut) - 0.5px) calc(100% - 1.2px),
+      calc(100% - 1.2px) calc(100% - var(--cut) - 0.5px), calc(100% - 1.2px) 1.2px, calc(var(--cut) + 0.5px) 1.2px
+    );
+  }
+}
+
+@utility glass-button {
+  @apply glass inline-flex min-h-12 items-center justify-center px-9 font-display text-lg font-bold tracking-wider uppercase;
+  transition: background-color 0.3s, color 0.3s;
+  &:hover, &:focus-visible {
+    color: #fff;
+    background-color: rgb(47 112 255 / 0.55);
+  }
+  &:focus-visible {
+    outline-offset: -4px; /* the clipped shape would hide an outer ring */
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 24px 0; }
+}

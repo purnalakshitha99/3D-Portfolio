@@ -1,0 +1,56 @@
+header {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px max(20px, calc(50vw - 600px));
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+.brand {
+  font-size: 26px;
+  font-weight: 900;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+nav {
+  display: flex;
+  background: #0b2263d9;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  padding: 0 8px;
+}
+nav a {
+  padding: 0 14px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  color: var(--soft);
+  transition: color 0.2s;
+}
+nav a:hover {
+  color: #fff;
+}
+nav a[aria-current] {
+  color: var(--glow);
+  box-shadow: inset 0 -3px var(--glow);
+}
+@media (max-width: 520px) {
+  .brand {
+    font-size: 22px;
+  }
+  nav {
+    padding: 0 2px;
+  }
+  nav a {
+    padding: 0 9px;
+    font-size: 17px;
+  }
+  nav a[href='#home'] {
+    display: none;
+  }
+}

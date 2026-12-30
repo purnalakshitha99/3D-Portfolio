@@ -1,0 +1,31 @@
+#home {
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding-bottom: 9vh;
+}
+#home p {
+  font-size: 20px;
+  color: var(--ink);
+}
+#home small {
+  color: var(--soft);
+  font-size: 15px;
+  margin-top: 14px;
+}
+#home h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.flat #home h1 {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  font-size: 26vw;
+  color: var(--glow);
+  margin-bottom: 12vh;
+}

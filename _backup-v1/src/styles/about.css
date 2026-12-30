@@ -1,0 +1,38 @@
+#about > div,
+.job > div {
+  width: min(440px, 100%);
+}
+dl {
+  margin: 28px 0 0;
+  display: grid;
+  gap: 12px;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+}
+dt {
+  color: var(--glow);
+}
+dd {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  #about,
+  .job {
+    justify-content: flex-end;
+    padding-bottom: 36px;
+  }
+  #about {
+    background: linear-gradient(transparent 35%, #04102ecc 62%);
+  }
+  #about p {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  dl {
+    margin-top: 14px;
+    gap: 6px;
+  }
+}

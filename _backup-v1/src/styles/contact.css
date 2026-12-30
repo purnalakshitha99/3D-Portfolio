@@ -1,0 +1,56 @@
+#contact {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  padding-bottom: 0;
+}
+#contact .in {
+  margin: auto;
+  width: min(430px, 100%);
+  padding: 26px clamp(18px, 3vw, 34px);
+  background: #0b2263cc;
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+#contact p {
+  margin-inline: auto;
+}
+#contact h2 {
+  font-size: clamp(34px, 4vw, 46px);
+}
+.mail {
+  font-size: clamp(24px, 4vw, 34px);
+  display: block;
+  padding: 10px 0 20px;
+  color: #fff;
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  margin-top: 16px;
+}
+.social a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--soft);
+}
+.social a:hover {
+  color: #fff;
+}
+footer {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 16px 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+footer a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
